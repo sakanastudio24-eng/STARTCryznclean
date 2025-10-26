@@ -42,7 +42,7 @@ export default function GalleryPage() {
         </div>
 
         {/* Call to Action */}
-        <div className="mt-12 text-center">
+        <div className="mt-12 mb-16 text-center">
           <div className="bg-slate-50 border border-slate-200 rounded-xl p-8 md:p-12">
             <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-4">
               Ready for Your Own Transformation?

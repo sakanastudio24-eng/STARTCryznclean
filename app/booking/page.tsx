@@ -7,6 +7,7 @@ import { getPackageById, calculatePrice, SIZE_LABELS } from "../../data/pricing"
 import { getServiceAreaMessage } from "../../data/serviceArea";
 import { MAX_CARS_PER_BOOKING } from "../../lib/config";
 import VehicleSizeBar from "../../components/ui/VehicleSizeBar";
+import { getSetmoreUrl } from "../../lib/setmore";
 
 // Mock available time slots
 const AVAILABLE_TIMES = [
@@ -45,6 +46,10 @@ function BookingPageInner() {
   const [error, setError] = useState("");
   const [formStatus, setFormStatus] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  
+  // Setmore calendar state
+  const [showSetmoreCalendar, setShowSetmoreCalendar] = useState(false);
+  const [setmoreUrl, setSetmoreUrl] = useState("");
   
   // Refs for focus management
   const firstErrorRef = useRef<HTMLInputElement>(null);
@@ -171,13 +176,34 @@ function BookingPageInner() {
         throw new Error(data.error || "Failed to submit booking request");
       }
 
-      // Clear cart and redirect
-      clearCart();
-      setFormStatus("Booking submitted successfully! Redirecting...");
+      // Determine package tier from cart
+      const primaryPackage = cart.items.find(item => item.kind === "package");
+      if (primaryPackage) {
+        const packageId = primaryPackage.packageId;
+        // Map package IDs to Setmore tiers
+        let packageTier: "basic" | "standard" | "premium" = "standard";
+        if (packageId === "express") {
+          packageTier = "basic";
+        } else if (packageId === "standard") {
+          packageTier = "standard";
+        } else if (packageId === "premium") {
+          packageTier = "premium";
+        }
+        
+        // Get Setmore URL and show calendar
+        const url = getSetmoreUrl(packageTier);
+        setSetmoreUrl(url);
+        setShowSetmoreCalendar(true);
+        setFormStatus("Form submitted successfully! Please select your appointment time.");
+      } else {
+        // Fallback to standard if no package found
+        setSetmoreUrl(getSetmoreUrl("standard"));
+        setShowSetmoreCalendar(true);
+        setFormStatus("Form submitted successfully! Please select your appointment time.");
+      }
       
-      setTimeout(() => {
-        router.push("/confirmation?booked=true");
-      }, 500);
+      // Clear cart after successful submission
+      clearCart();
     } catch (err: any) {
       setError(err.message || "Something went wrong. Please try again.");
       setFormStatus("Error submitting booking. Please try again.");
@@ -225,10 +251,17 @@ function BookingPageInner() {
       <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-primary mb-2">Complete Your Booking</h1>
-          <p className="text-slate-600 text-lg">Review your selections and provide details to finalize your appointment.</p>
+          <p className="text-sm md:text-base leading-relaxed mb-5">
+            Review your selections and provide details to finalize your appointment.
+          </p>
         </div>
 
-        <VehicleSizeBar />
+        <div className="grid gap-4 md:gap-6 mb-6">
+          <VehicleSizeBar 
+            selectedSize="medium"
+            onSizeChange={() => {}} 
+          />
+        </div>
 
       <form onSubmit={handleSubmit}>
         {/* Form status live region */}
@@ -720,6 +753,25 @@ function BookingPageInner() {
           </div>
         </div>
       </form>
+
+      {/* Setmore Calendar Section - Shows after form submission */}
+      {showSetmoreCalendar && setmoreUrl && (
+        <div className="mb-24">
+          <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+            <h2 className="text-2xl font-bold text-slate-900 mb-4">Select Your Appointment Time</h2>
+            <p className="text-sm md:text-base leading-relaxed mb-5">
+              Choose your preferred date and time from the calendar below.
+            </p>
+            <iframe
+              title="Cruzn Clean Booking Calendar"
+              src={setmoreUrl}
+              className="w-full h-[900px] rounded-lg border border-slate-200"
+              loading="lazy"
+              allow="payment"
+            />
+          </div>
+        </div>
+      )}
       </div>
     </section>
   );

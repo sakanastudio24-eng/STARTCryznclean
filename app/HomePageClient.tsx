@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import { PACKAGES } from "../data/pricing";
 import { computeCurrentPrice, formatPrice } from "../lib/pricing";
 import VehicleSizeBar from "../components/ui/VehicleSizeBar";
@@ -30,6 +30,7 @@ function PackagePreview({ pkg, vehicleSize }: { pkg: typeof PACKAGES[0], vehicle
 
 export default function HomePageClient() {
   const searchParams = useSearchParams();
+  const router = useRouter();
   const [mounted, setMounted] = useState(false);
   
   useEffect(() => {
@@ -37,6 +38,12 @@ export default function HomePageClient() {
   }, []);
 
   const currentSize = searchParams.get('size') || 'md';
+
+  const handleSizeChange = (size: string) => {
+    const sizeMap: Record<string, string> = { small: 'sm', medium: 'md', large: 'lg' };
+    const urlSize = sizeMap[size] || 'md';
+    router.push(`/?size=${urlSize}`);
+  };
 
   if (!mounted) {
     return (
@@ -59,7 +66,10 @@ export default function HomePageClient() {
       <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-3xl font-bold text-primary mb-8 text-center">Our Packages</h2>
         <Suspense fallback={<div className="w-full h-16 bg-slate-100 rounded-xl animate-pulse mb-6" />}>
-          <VehicleSizeBar />
+          <VehicleSizeBar 
+            selectedSize={currentSize === 'sm' ? 'small' : currentSize === 'lg' ? 'large' : 'medium'}
+            onSizeChange={handleSizeChange}
+          />
         </Suspense>
         <div className="mb-16"></div>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-12">

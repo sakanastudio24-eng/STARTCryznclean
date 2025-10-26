@@ -45,19 +45,13 @@ function StorySection() {
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">Our Story</h2>
             <div className="space-y-4 text-slate-600 leading-relaxed">
               <p>
-                Founded with a passion for automotive excellence, Cruiz n Clean has been serving the Yorba Linda 
-                and surrounding communities with professional mobile detailing services. We understand that your 
-                vehicle is more than just transportation—it's an extension of your lifestyle and personality.
+                Founded with a pledge to automotive excellence, Cruiz n Clean has been offering expert mobile detailing to Yorba Linda and the surrounding community. We understand that your car is not just a vehicle, but an expression of your lifestyle and individuality.
               </p>
               <p>
-                Our journey began with a simple mission: to provide convenient, high-quality auto detailing 
-                services that fit seamlessly into your busy schedule. We bring the expertise of a professional 
-                detail shop directly to your home or office, saving you time while delivering exceptional results.
+                Our journey began with a humble vision: simplifying how quality auto detailing service becomes a part of your life. We bring the expertise of a professional detail shop to your office or home and save you time while achieving amazing results.
               </p>
               <p>
-                Today, we're proud to be the trusted choice for hundreds of satisfied customers who value 
-                quality, convenience, and attention to detail. Every vehicle we service receives the same 
-                level of care and professionalism that we'd want for our own cars.
+                Today, we're privileged to be the first choice for hundreds of happy customers who value quality, convenience, and attention to detail. We do every vehicle that passes through our doors the same way we'd want our own vehicles done.
               </p>
             </div>
           </div>
@@ -66,8 +60,8 @@ function StorySection() {
             <div className="relative">
               <div className="absolute -inset-4 bg-gradient-to-r from-[#6B0F1A]/20 to-[#1F5A93]/20 rounded-3xl blur-2xl"></div>
               <StockImage
-                src="https://images.unsplash.com/photo-1607863680198-23d4b2565df0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                alt="Professional mobile detailing service"
+                src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="Cruiz n Clean team - professional mobile detailing experts"
                 width={600}
                 height={400}
                 className="rounded-2xl shadow-2xl relative z-10"
@@ -121,7 +115,7 @@ function ValuesSection() {
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
           {values.map((value, index) => {
             const Icon = value.icon;
             return (
@@ -134,6 +128,20 @@ function ValuesSection() {
               </div>
             );
           })}
+        </div>
+        
+        {/* Professional Work Environment Image */}
+        <div className="text-center animate-fade-in-scale" style={{animationDelay: '0.8s'}}>
+          <div className="relative max-w-4xl mx-auto">
+            <div className="absolute -inset-4 bg-gradient-to-r from-[#6B0F1A]/20 to-[#1F5A93]/20 rounded-3xl blur-2xl"></div>
+            <StockImage
+              src="https://images.unsplash.com/photo-1607863680198-23d4b2565df0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+              alt="Professional detailing work environment - quality equipment and attention to detail"
+              width={800}
+              height={400}
+              className="rounded-2xl shadow-2xl relative z-10"
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -236,7 +244,7 @@ function ProcessSection() {
 
 function CTASection() {
   return (
-    <section className="py-20 corporate-cta-band relative">
+    <section className="py-20 pb-32 corporate-cta-band relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
         <div className="animate-slide-in">
           <h2 className="text-4xl md:text-5xl font-bold mb-6 text-shadow-creative">Ready to Experience the Difference?</h2>

@@ -97,7 +97,7 @@ function ServicesSection() {
 
 function CTASection() {
   return (
-    <section className="py-20 corporate-cta-band relative">
+    <section className="py-20 pb-32 corporate-cta-band relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
         <div className="animate-slide-in">
           <h2 className="text-4xl md:text-5xl font-bold mb-6 text-shadow-creative">Ready to Transform Your Vehicle?</h2>

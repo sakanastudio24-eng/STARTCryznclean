@@ -47,21 +47,22 @@ export default function ServicesPageClient() {
 
   return (
     <>
+      {/* Size Selection Tool - At the very top */}
+      <CorporateVehicleSizeBar 
+        selectedSize={urlSize === 'sm' ? 'small' : urlSize === 'lg' ? 'large' : 'medium'} 
+        onSizeChange={(size) => {
+          const sizeMap: Record<string, string> = { small: 'sm', medium: 'md', large: 'lg' };
+          const newUrlSize = sizeMap[size] || 'md';
+          window.location.href = `/services?size=${newUrlSize}`;
+        }} 
+      />
+      
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h1 className="text-4xl md:text-5xl font-bold text-[#6B0F1A] mb-4">Select Services</h1>
             <p className="text-xl text-slate-600">Professional mobile detailing packages with transparent pricing</p>
           </div>
-          
-          <CorporateVehicleSizeBar 
-            selectedSize={urlSize} 
-            onSizeChange={(size) => {
-              const sizeMap: Record<string, VehicleSize> = { small: 'compact', medium: 'sedan', large: 'suv' };
-              const vehicleSize = sizeMap[size] || 'sedan';
-              setSelectedSize(vehicleSize);
-            }} 
-          />
 
           {/* Packages Section */}
           <div className="mt-12">

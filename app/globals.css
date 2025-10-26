@@ -150,7 +150,7 @@ html, body { overflow-x: hidden; }
 }
 
 .corporate-header .nav-link.active {
-  color: var(--brand-accent);
+  color: white;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
